@@ -1,0 +1,131 @@
+.risk-score-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.risk-score-card h3 {
+  font-size: 18px;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.score-circle-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin-bottom: 20px;
+}
+
+.score-circle {
+  transform: rotate(0deg);
+}
+
+.progress-circle {
+  transition: stroke-dashoffset 1s ease-out;
+  animation: drawCircle 1.5s ease-out;
+}
+
+@keyframes drawCircle {
+  from {
+    stroke-dashoffset: 440;
+  }
+}
+
+.score-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-number {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-max {
+  font-size: 20px;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+.risk-level-badge {
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.risk-level-badge.level-low {
+  background: #d4edda;
+  color: #155724;
+}
+
+.risk-level-badge.level-medium {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.risk-level-badge.level-high {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.score-legend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #495057;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-dot.low {
+  background: #27ae60;
+}
+
+.legend-dot.medium {
+  background: #f39c12;
+}
+
+.legend-dot.high {
+  background: #e74c3c;
+}
+
+@media (max-width: 768px) {
+  .score-circle-container {
+    width: 150px;
+    height: 150px;
+  }
+
+  .score-number {
+    font-size: 40px;
+  }
+
+  .score-max {
+    font-size: 18px;
+  }
+}
